@@ -1,0 +1,55 @@
+diff --git a/node_modules/react-native-external-keyboard/lib/typescript/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.d.ts b/node_modules/react-native-external-keyboard/lib/typescript/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.d.ts
+index 8ce0013..c59df49 100644
+--- a/node_modules/react-native-external-keyboard/lib/typescript/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.d.ts
++++ b/node_modules/react-native-external-keyboard/lib/typescript/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.d.ts
+@@ -1,4 +1,4 @@
+-import { type TextInputProps, type StyleProp, type ViewStyle, type ColorValue } from 'react-native';
++import { type ColorValue, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
+ import type { FocusStyle } from '../../types/FocusStyle';
+ import type { TintType } from '../../types/WithKeyboardFocus';
+ import { type RenderProp } from '../RenderPropComponent/RenderPropComponent';
+@@ -26,5 +26,5 @@ type ReactNativeInputCompatibility<TextInputPropsType extends object = TextInput
+ };
+ export type KeyboardInputPropsDeclaration<TextInputPropsType extends object = TextInputProps> = ReactNativeInputCompatibility<TextInputPropsType> & ExtraKeyboardProps;
+ export type KeyboardInputProps = KeyboardInputPropsDeclaration<TextInputProps>;
+-export {};
++export { };
+ //# sourceMappingURL=KeyboardExtendedInput.types.d.ts.map
+\ No newline at end of file
+diff --git a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx
+index a513eb8..4104f94 100644
+--- a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx
++++ b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx
+@@ -1,13 +1,13 @@
+ import React, { useMemo } from 'react';
+-import { View, TextInput, Platform, StyleSheet } from 'react-native';
++import { Platform, StyleSheet, TextInput, View } from 'react-native';
+ 
++import { useGroupIdentifierContext } from '../../context/GroupIdentifierContext';
+ import { TextInputFocusWrapperNative } from '../../nativeSpec';
+-import { useFocusStyle } from '../../utils/useFocusStyle';
+ import { focusEventMapper } from '../../utils/focusEventMapper';
++import { useFocusStyle } from '../../utils/useFocusStyle';
+ import { RenderPropComponent } from '../RenderPropComponent/RenderPropComponent';
+-import { useGroupIdentifierContext } from '../../context/GroupIdentifierContext';
+-import type { KeyboardInputProps } from './KeyboardExtendedInput.types';
+ import { blurMap, focusMap } from './KeyboardExtendedInput.consts';
++import type { KeyboardInputProps } from './KeyboardExtendedInput.types';
+ 
+ const isIOS = Platform.OS === 'ios';
+ 
+diff --git a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts
+index 2ab6f86..3abc4b3 100644
+--- a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts
++++ b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts
+@@ -1,8 +1,8 @@
+ import {
+-  type TextInputProps,
++  type ColorValue,
+   type StyleProp,
++  type TextInputProps,
+   type ViewStyle,
+-  type ColorValue,
+ } from 'react-native';
+ 
+ import type { FocusStyle } from '../../types/FocusStyle';
