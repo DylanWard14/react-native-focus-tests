@@ -1,9 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import {
-  KeyboardExtendedInput,
-  KeyboardFocusView,
-  Pressable,
-} from 'react-native-external-keyboard';
+import { KeyboardExtendedInput, Pressable } from 'react-native-external-keyboard';
 
 export default function HomeScreen() {
   return (
@@ -25,25 +21,20 @@ export default function HomeScreen() {
           <Text>Help</Text>
         </Pressable>
       </View>
-      <KeyboardFocusView
-        canBeFocused={false}
+      <KeyboardExtendedInput
+        style={{
+          width: '100%',
+          height: 50,
+          borderWidth: 1,
+          borderColor: 'black',
+          marginVertical: 8,
+        }}
+        focusStyle={styles.inputFocused}
+        onFocusChange={focused => console.log('TextInput 1 focused:', focused)}
         orderId="input1"
         orderForward="pressable2"
         orderBackward="pressable1"
-        focusStyle={styles.focusedRed}
-      >
-        <KeyboardExtendedInput
-          style={{
-            width: '100%',
-            height: 50,
-            borderWidth: 1,
-            borderColor: 'black',
-            marginVertical: 8,
-          }}
-          focusStyle={styles.inputFocused}
-          onFocusChange={focused => console.log('TextInput 1 focused:', focused)}
-        />
-      </KeyboardFocusView>
+      />
 
       <View style={{ display: 'flex' }}>
         <Text>Field 2</Text>
@@ -61,25 +52,20 @@ export default function HomeScreen() {
           <Text>Help2</Text>
         </Pressable>
       </View>
-      <KeyboardFocusView
-        canBeFocused={false}
+      <KeyboardExtendedInput
+        style={{
+          width: '100%',
+          height: 50,
+          borderWidth: 1,
+          borderColor: 'black',
+          marginVertical: 8,
+        }}
+        focusStyle={styles.inputFocused}
+        onFocusChange={focused => console.log('TextInput 2 focused:', focused)}
         orderId="input2"
         orderForward="pressable1"
         orderBackward="pressable2"
-        focusStyle={styles.focusedRed}
-      >
-        <KeyboardExtendedInput
-          style={{
-            width: '100%',
-            height: 50,
-            borderWidth: 1,
-            borderColor: 'black',
-            marginVertical: 8,
-          }}
-          focusStyle={styles.inputFocused}
-          onFocusChange={focused => console.log('TextInput 2 focused:', focused)}
-        />
-      </KeyboardFocusView>
+      />
     </View>
   );
 }
@@ -88,10 +74,6 @@ const styles = StyleSheet.create({
   focused: {
     borderWidth: 2,
     borderColor: 'blue',
-  },
-  focusedRed: {
-    borderWidth: 2,
-    borderColor: 'red',
   },
   inputFocused: {
     borderWidth: 2,

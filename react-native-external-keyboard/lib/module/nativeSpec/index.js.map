@@ -1,0 +1,1 @@
+{"version":3,"names":["ExternalKeyboardViewNative","TextInputFocusWrapperNative","KeyboardFocusGroupNative"],"sourceRoot":"../../../src","sources":["nativeSpec/index.ts"],"mappings":";;AAAA,OAAOA,0BAA0B,MAAM,uCAAuC;AAC9E,OAAOC,2BAA2B,MAAM,wCAAwC;AAChF,OAAOC,wBAAwB,MAAM,qCAAqC;AAI1E,SACED,2BAA2B,EAC3BD,0BAA0B,EAC1BE,wBAAwB","ignoreList":[]}

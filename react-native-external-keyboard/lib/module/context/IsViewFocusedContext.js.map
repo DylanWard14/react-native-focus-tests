@@ -1,0 +1,1 @@
+{"version":3,"names":["React","useContext","IsViewFocusedContext","createContext","useIsViewFocused"],"sourceRoot":"../../../src","sources":["context/IsViewFocusedContext.ts"],"mappings":";;AAAA,OAAOA,KAAK,IAAIC,UAAU,QAAQ,OAAO;AAEzC,OAAO,MAAMC,oBAAoB,gBAAGF,KAAK,CAACG,aAAa,CAAU,KAAK,CAAC;AAEvE,OAAO,MAAMC,gBAAgB,GAAGA,CAAA,KAAMH,UAAU,CAACC,oBAAoB,CAAC","ignoreList":[]}
