@@ -17,17 +17,19 @@ index 8ce0013..c59df49 100644
  //# sourceMappingURL=KeyboardExtendedInput.types.d.ts.map
 \ No newline at end of file
 diff --git a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx
-index a513eb8..4104f94 100644
+index a513eb8..49a96d0 100644
 --- a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx
 +++ b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.tsx
 @@ -1,13 +1,13 @@
- import React, { useMemo } from 'react';
+-import React, { useMemo } from 'react';
 -import { View, TextInput, Platform, StyleSheet } from 'react-native';
++import React, { useCallback, useMemo, useRef } from 'react';
 +import { Platform, StyleSheet, TextInput, View } from 'react-native';
  
-+import { useGroupIdentifierContext } from '../../context/GroupIdentifierContext';
- import { TextInputFocusWrapperNative } from '../../nativeSpec';
+-import { TextInputFocusWrapperNative } from '../../nativeSpec';
 -import { useFocusStyle } from '../../utils/useFocusStyle';
++import { useGroupIdentifierContext } from '../../context/GroupIdentifierContext';
++import { ExternalKeyboardViewNative, TextInputFocusWrapperNative } from '../../nativeSpec';
  import { focusEventMapper } from '../../utils/focusEventMapper';
 +import { useFocusStyle } from '../../utils/useFocusStyle';
  import { RenderPropComponent } from '../RenderPropComponent/RenderPropComponent';
@@ -38,8 +40,91 @@ index a513eb8..4104f94 100644
  
  const isIOS = Platform.OS === 'ios';
  
+@@ -37,10 +37,27 @@ export const KeyboardExtendedInput = React.forwardRef<
+       selectionHandleColor,
+       cursorColor,
+       maxFontSizeMultiplier,
++      orderId,
++      orderForward,
++      orderBackward,
+       ...props
+     },
+     ref
+   ) => {
++    const innerRef = useRef<TextInput>(null);
++
++    const setRefs = useCallback(
++      (instance: TextInput | null) => {
++        (innerRef as React.RefObject<TextInput | null>).current = instance;
++        if (typeof ref === 'function') {
++          ref(instance);
++        } else if (ref) {
++          (ref as React.RefObject<TextInput | null>).current = instance;
++        }
++      },
++      [ref]
++    );
++
+     const {
+       focused,
+       containerFocusedStyle,
+@@ -76,7 +93,19 @@ export const KeyboardExtendedInput = React.forwardRef<
+       ? submitBehavior === 'blurAndSubmit'
+       : props.blurOnSubmit ?? true;
+ 
+-    return (
++    const hasOrderProps = orderId !== undefined || orderForward !== undefined || orderBackward !== undefined;
++
++    const onOuterFocusChange = useCallback(
++      (e: { nativeEvent: { isFocused: boolean } }) => {
++        onFocusChangeHandler(e.nativeEvent.isFocused);
++        if (e.nativeEvent.isFocused) {
++          innerRef.current?.focus();
++        }
++      },
++      [onFocusChangeHandler]
++    );
++
++    const input = (
+       <TextInputFocusWrapperNative
+         onFocusChange={nativeFocusHandler as unknown as undefined} //ToDo update type
+         focusType={focusMap[focusType]}
+@@ -91,7 +120,7 @@ export const KeyboardExtendedInput = React.forwardRef<
+         groupIdentifier={groupIdentifier ?? contextIdentifier}
+       >
+         <TextInput
+-          ref={ref as React.RefObject<any>}
++          ref={hasOrderProps ? setRefs : (ref as React.RefObject<any>)}
+           editable={canBeFocusable && focusable}
+           style={[style, componentFocusedStyle]}
+           onSubmitEditing={onSubmitEditing}
+@@ -107,6 +136,24 @@ export const KeyboardExtendedInput = React.forwardRef<
+         )}
+       </TextInputFocusWrapperNative>
+     );
++
++    if (!hasOrderProps) {
++      return input;
++    }
++
++    return (
++      <ExternalKeyboardViewNative
++        canBeFocused={true}
++        haloEffect={false}
++        orderId={orderId}
++        orderForward={orderForward}
++        orderBackward={orderBackward}
++        onFocusChange={onOuterFocusChange as unknown as undefined}
++        hasOnFocusChanged={true}
++      >
++        {input}
++      </ExternalKeyboardViewNative>
++    );
+   }
+ );
+ 
 diff --git a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts
-index 2ab6f86..3abc4b3 100644
+index 2ab6f86..d038eef 100644
 --- a/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts
 +++ b/node_modules/react-native-external-keyboard/src/components/KeyboardExtendedInput/KeyboardExtendedInput.types.ts
 @@ -1,8 +1,8 @@
@@ -53,3 +138,13 @@ index 2ab6f86..3abc4b3 100644
  } from 'react-native';
  
  import type { FocusStyle } from '../../types/FocusStyle';
+@@ -25,6 +25,9 @@ export type ExtraKeyboardProps = {
+   FocusHoverComponent?: RenderProp;
+   submitBehavior?: string;
+   groupIdentifier?: string;
++  orderId?: string;
++  orderForward?: string;
++  orderBackward?: string;
+ };
+ 
+ type IgnoreForCompatibility =
